@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gizlilik Politikası · Kelime Ligi - Ortaokul</title>
+<title>Gizlilik Politikası · İngiLig - Ortaokul</title>
+<!--
+Sürüm 1.0.4, 6 Aralık 2026.
+Kaynaklar (geliştirici notu, sayfada görünmez):
+- Play User Data politikası: https://support.google.com/googleplay/android-developer/answer/10144311?hl=en
+- Play hesap silme politikası: https://support.google.com/googleplay/android-developer/answer/13327111?hl=en
+- Play Families politikası: https://support.google.com/googleplay/android-developer/answer/9893335?hl=en
+- Firebase gizlilik ve konum bilgisi: https://firebase.google.com/support/privacy
+- KVKK Kurul karar özeti 2023/1645 (çocuk verisi başlığı): https://www.kvkk.gov.tr/Icerik/7765/2023-1645
+- Dahili: belgeler/OgretmenModu_Uyum_Arastirmasi.md, tests_ogretmen/OKU.md
+-->
 <style>
   :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2140;--muted:#5b6080;--acc:#6a3df0;--line:#e3e5ef}
   @media (prefers-color-scheme:dark){:root{--bg:#12142a;--card:#1b1e3a;--ink:#eef0ff;--muted:#a8acd0;--acc:#a98bff;--line:#2c3060}}
@@ -16,6 +26,7 @@
   .meta{color:var(--muted);font-size:.9rem}
   section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:14px 0}
   h2{font-size:1.15rem;margin:0 0 8px;color:var(--acc)}
+  h3{font-size:1rem;margin:14px 0 4px}
   ul{padding-left:20px;margin:6px 0}
   li{margin:4px 0}
   table{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -29,21 +40,22 @@
 <body>
 <main>
 <header>
-  <img src="logo.png" alt="Kelime Ligi logosu">
+  <img src="logo.png" alt="İngiLig logosu">
   <div>
-    <h1>Kelime Ligi - Ortaokul<br>Gizlilik Politikası</h1>
-    <div class="meta">Son güncelleme: 17 Kasım 2026</div>
+    <h1>İngiLig - Ortaokul<br>Gizlilik Politikası</h1>
+    <div class="meta">Yürürlük ve son güncelleme tarihi: 6 Aralık 2026 (sürüm 1.0.4)</div>
   </div>
 </header>
 
 <section>
   <h2>1. Kısaca</h2>
   <ul>
-    <li>Kelime Ligi - Ortaokul, 5–8. sınıf öğrencileri için hazırlanmış bir İngilizce kelime oyunudur.</li>
-    <li>Uygulama <b>ad, soyad, e-posta, telefon numarası, fotoğraf, konum veya rehber bilgisi istemez</b>.</li>
-    <li>Oyuncular kendilerine bir <b>takma ad</b> seçer. Gerçek ad kullanılmaması uygulama içinde açıkça uyarılır.</li>
+    <li>İngiLig - Ortaokul (eski adıyla Kelime Ligi - Ortaokul), 5–8. sınıf öğrencileri için hazırlanmış bir İngilizce kelime oyunudur. Hedef yaş grupları 9–12 ve 13–15'tir.</li>
+    <li><b>Öğrenciden ad, soyad, e-posta, telefon numarası, fotoğraf, konum veya rehber bilgisi istenmez.</b> Öğrenciler yalnızca bir <b>takma ad</b> seçer; sınıfa katılırken ayrıca bir <b>sınıf numarası</b> (1–99) girer.</li>
     <li>Oyuncular arasında yazılı mesajlaşma yoktur. Maç sonunda yalnızca hazır emojiler gönderilebilir.</li>
-    <li>Reklamlar çocuklara uygun ayarlarla gösterilir. Kişiselleştirilmiş reklam ve reklam kimliği (Advertising ID) kullanılmaz.</li>
+    <li><b>Yeni (1.0.4): Öğretmen modu.</b> İsteğe bağlıdır. Öğretmenler e-posta ve şifreyle hesap açar, sınıf kurar. Öğrenci sınıfa katılırsa öğretmen öğrencinin takma adını, sınıf numarasını, puanlarını ve oyun etkinliğini görür (ayrıntı: bölüm 4).</li>
+    <li>Reklamlar çocuklara uygun ayarlarla gösterilir. Kişiselleştirilmiş reklam yoktur. Reklam kimliği toplanmaz; Google, app set ID gibi uygulamaya özgü tanımlayıcıları, IP adresini (yaklaşık konum), etkileşim ve teşhis bilgilerini işleyebilir (bölüm 7). Uygulamada Google Analytics yoktur.</li>
+    <li>T.C. kimlik numarası hiçbir yerde alınmaz.</li>
   </ul>
 </section>
 
@@ -51,72 +63,149 @@
   <h2>2. Veri sorumlusu ve iletişim</h2>
   <p>Uygulamanın geliştiricisi ve veri sorumlusu: <b>Asım Arslan</b><br>
   E-posta: <a href="mailto:asimarslan0664@gmail.com">asimarslan0664@gmail.com</a></p>
-  <p>Bu politika hakkındaki sorular ve veri silme talepleri için bu adrese yazabilirsiniz. Talepler en geç 30 gün içinde yanıtlanır.</p>
+  <p>Bu politika hakkındaki sorular, KVKK kapsamındaki başvurular ve veri silme talepleri için bu adrese yazabilirsiniz. Talepler en geç 30 gün içinde yanıtlanır.</p>
+  <p>Öğretmen modunda, sınıfa katılan öğrencilerin verilerini ilgili sınıfın öğretmeni kendi eğitim amacıyla görüntüler (bölüm 4.3). Öğretmen bu verileri yalnızca uygulamada gösterildiği kadarıyla görür; uygulama dışında ek veri toplamaz.</p>
 </section>
 
 <section>
-  <h2>3. Hangi bilgiler işlenir?</h2>
+  <h2>3. Hangi bilgiler işlenir? (genel oyun)</h2>
   <div class="tw"><table>
     <tr><th>Bilgi</th><th>Nerede</th><th>Neden</th></tr>
     <tr><td>Takma ad (3–15 karakter) ve seçilen avatar</td><td>Sunucu (Firebase)</td><td>Sıralama listelerinde, online maçlarda ve arkadaş listesinde görünmesi için</td></tr>
-    <tr><td>Anonim oyuncu kimliği (rastgele üretilen kimlik, kişiyi tanımlamaz)</td><td>Sunucu (Firebase Authentication)</td><td>Skorların ve ayarların aynı oyuncuya ait olduğunu anlamak, kötüye kullanımı önlemek için</td></tr>
-    <tr><td>Oyun skorları, sınıf ve ünite bilgisi</td><td>Sunucu</td><td>İlk 50 ve haftalık lig listeleri için</td></tr>
+    <tr><td>Anonim oyuncu kimliği (rastgele üretilen kimlik; ad içermez)</td><td>Sunucu (Firebase Authentication)</td><td>Skorların ve ayarların aynı oyuncuya ait olduğunu anlamak, kötüye kullanımı önlemek için</td></tr>
+    <tr><td>Oyun skorları, sınıf seviyesi ve ünite bilgisi (İlk 50 ve haftalık lig)</td><td>Sunucu</td><td>İlk 50 ve haftalık lig listeleri için</td></tr>
     <tr><td>Oyun özeti: seviye, maç sayısı, galibiyet, doğru oranı, en iyi puan</td><td>Sunucu</td><td>Arkadaşların profil kartında görmesi için</td></tr>
     <tr><td>Çevrim içi durumu (menüde / maçta, seçili sınıf-ünite, zaman)</td><td>Sunucu (kısa süreli)</td><td>Kaç kişinin çevrim içi olduğunu göstermek ve eşleştirme için</td></tr>
     <tr><td>Maç odası verileri: takma ad, avatar, seviye, anlık puan, gönderilen hazır emoji</td><td>Sunucu (kısa süreli)</td><td>İki oyuncunun aynı anda oynayabilmesi için</td></tr>
     <tr><td>Arkadaş kodu, arkadaşlık istekleri ve maç davetleri</td><td>Sunucu</td><td>Arkadaş ekleme ve arkadaşı maça davet etme için</td></tr>
-    <tr><td>Uygunsuz takma ad bildirimleri</td><td>Sunucu (yalnızca geliştirici görür)</td><td>Uygunsuz adları kaldırmak için</td></tr>
-    <tr><td>İlerleme, rozetler, görevler, yanlış yapılan kelimeler, arkadaş listesi, ayarlar</td><td>Yalnızca telefonda</td><td>Oyunun kaldığı yerden devam etmesi için</td></tr>
+    <tr><td>Uygunsuz takma ad bildirimleri</td><td>Sunucu (yalnızca geliştirici görür; en fazla 90 gün)</td><td>Uygunsuz adları kaldırmak için</td></tr>
+    <tr><td>İlerleme, rozetler, görevler, yanlış yapılan kelimeler, arkadaş listesi, ayarlar</td><td>Yalnızca telefonda (sınıfa katıldıysanız, bölüm 4'teki özet bilgiler hariç)</td><td>Oyunun kaldığı yerden devam etmesi için</td></tr>
   </table></div>
   <p class="note">Mikrofon, kamera, konum, rehber veya dosya erişimi istenmez. Kelimelerin sesli okunması telefonun kendi metin okuma (TTS) özelliğiyle cihaz üzerinde yapılır.</p>
 </section>
 
 <section>
-  <h2>4. Arkadaşlık ve oyuncu etkileşimi</h2>
+  <h2>4. Öğretmen modu (sınıflar)</h2>
+  <p>Öğretmen modu isteğe bağlıdır. Bir öğrenci sınıfa katılmazsa bu bölümdeki hiçbir sınıf verisi sunucuya gönderilmez. Öğretmen girişi uygulamanın ana sayfasındaki küçük bir bağlantıdır; bir sınıfa üye öğrencide görünmez. Öğrenciden e-posta ya da şifre istenmez.</p>
+
+  <h3>4.1 Öğretmen hesabı</h3>
+  <div class="tw"><table>
+    <tr><th>Bilgi</th><th>Neden</th></tr>
+    <tr><td>E-posta adresi ve şifre (Firebase Authentication; şifreyi geliştirici görmez)</td><td>Öğretmen hesabını açmak ve girişte kullanmak</td></tr>
+    <tr><td>Okul adı (zorunlu), il (isteğe bağlı)</td><td>Öğretmen hesabını tanımak ve kötüye kullanımı azaltmak</td></tr>
+    <tr><td>Görev Yeri Belgesi barkod numarasının <b>yalnızca SHA-256 özeti</b></td><td>Aynı barkodla ikinci bir öğretmen hesabı açılmasını engellemek</td></tr>
+    <tr><td>Sınıf bilgisi: sınıf adı, sınıf seviyesi, sıralama modu, katılma kodu</td><td>Sınıfı çalıştırmak</td></tr>
+  </table></div>
   <ul>
-    <li>Arkadaş eklemek için 6 haneli arkadaş kodu gerekir. Bu kodun yalnızca tanıdık arkadaşlarla paylaşılması önerilir.</li>
-    <li>Arkadaşlık, karşı taraf <b>onaylamadan</b> kurulmaz. Rastgele eşleşilen rakipler arkadaş olarak eklenemez.</li>
-    <li>Maç davetleri yalnızca arkadaş listesindeki kişilerden gösterilir. Davetler 2 dakika sonra geçersiz olur.</li>
-    <li>Yazılı sohbet yoktur. Uygunsuz takma adlar uygulama içinden bildirilebilir, takma adlar ayrıca otomatik filtreden geçirilir.</li>
+    <li><b>Barkod:</b> Girilen barkod önce cihazda biçim kontrolünden geçer ve cihazda tek yönlü bir özete (SHA-256) dönüştürülür. Ham barkod saklanmaz. T.C. kimlik numarası alınmaz. Bu kontrol gerçek bir kimlik doğrulaması değildir; yalnızca biçim denetimi ve tek barkod-tek hesap kuralıdır.</li>
+    <li>Öğretmen e-postası reklam ya da pazarlama için kullanılmaz ve üçüncü kişilerle paylaşılmaz.</li>
+    <li>Öğretmenin öğrenciler için tuttuğu isteğe bağlı yerel notlar (örneğin numara ile adı eşleyen liste) <b>yalnızca öğretmenin kendi cihazında</b> durur, sunucuya gönderilmez. Cihaz değişir ya da uygulama verisi silinirse kaybolur.</li>
+    <li>Öğretmen ekranlarında reklam gösterilmez.</li>
+  </ul>
+
+  <h3>4.2 Öğrencinin sınıfa katılması</h3>
+  <p>Öğrenci öğretmenin verdiği 6 haneli kodla katılır. Katılırken <b>sınıf numarasını (1–99)</b> ve bir <b>takma ad</b> yazar. Gerçek ad istenmez ve yazılmaması gerektiği uygulamada hatırlatılır. Öğrenci aynı anda yalnızca bir sınıfa üye olabilir. Katılma ekranında, öğretmenin neleri göreceği öğrenciye kısaca gösterilir; veliler öğretmenin paylaştığı veli bilgi metniyle bilgilendirilir. <!-- Katılma ekranı metni (INFO_TXT) Uygulama_Metinleri.md ile aynı olmalı. --></p>
+
+  <h3>4.3 Kim neyi görür?</h3>
+  <div class="tw"><table>
+    <tr><th>Veri</th><th>Öğretmen</th><th>Sınıf arkadaşları</th></tr>
+    <tr><td>Takma ad ve sınıf numarası</td><td>Görür</td><td>Görür</td></tr>
+    <tr><td>Puanlar: bu ay toplanan puan, ünite bazında en iyi skor</td><td>Görür</td><td>Görür</td></tr>
+    <tr><td>Toplam oyun sayısı ve toplam oyun süresi, haftalık oyun sayısı ve süresi, son oynama zamanı</td><td>Görür</td><td>Görmez</td></tr>
+    <tr><td>Ünite bazında doğru ve yanlış cevap sayıları</td><td>Görür</td><td>Görmez</td></tr>
+    <tr><td>En çok zorlanılan en fazla 5 kelime (cihazdaki genel hata kaydından gelir; öğrencinin sınıfa katılmadan önce oynadığı oyunlardaki hatalar da dahildir)</td><td>Görür</td><td>Görmez</td></tr>
+  </table></div>
+  <ul>
+    <li>Sınıf hesabına yalnızca <b>İngiLig tek oyuncu modu</b> sayılır. Online maç, Aynı Cihazda ve Duy Beni sınıf verisine eklenmez.</li>
+    <li>Bu bilgiler cihazdan sunucuya <b>en sık 60 dakikada bir</b> (oyun bitince ya da uygulama arka plana geçince, bekleyen veri varsa) gönderilir.</li>
+    <li>Öğretmen yalnızca kendi sınıflarını görür. Başka öğretmenler ve başka sınıflardaki öğrenciler göremez.</li>
+    <li>Öğretmen öğrenciyi sınıftan çıkarabilir ve öğrenci için yalnızca kendi cihazında kalan bir not tutabilir.</li>
+  </ul>
+
+  <h3>4.4 Sınıftan ayrılma ve silme</h3>
+  <ul>
+    <li>Öğrenci istediği zaman sınıftan ayrılabilir. Ayrılınca ya da öğretmen çıkarınca öğrencinin sınıftaki satırları (sıralama ve etkinlik özeti) silinir.</li>
+    <li>Sınıf verisi, <b>öğretmen sınıfı silene kadar</b> saklanır. Otomatik yıllık silme yoktur.</li>
+    <li>Öğretmen sınıfı sildiğinde sınıfın tüm üyelik, sıralama ve etkinlik kayıtları ve katılma kodu silinir.</li>
+    <li>Öğretmen uygulama içinden “Hesabımı sil” ile hesabını silebilir. Silinenler ve kalanlar için bölüm 9'a bakın.</li>
   </ul>
 </section>
 
 <section>
-  <h2>5. Reklamlar (Google AdMob)</h2>
+  <h2>5. Çocukların verileri</h2>
   <ul>
-    <li>Uygulamada maç sonlarında, en fazla birkaç dakikada bir tam ekran reklam gösterilebilir.</li>
-    <li>Tüm reklam istekleri <b>“çocuklara yönelik”</b> ve <b>“reşit olmayan kullanıcı”</b> olarak işaretlenir. Reklam içeriği <b>G (genel izleyici)</b> seviyesiyle sınırlıdır. Kişiselleştirilmiş (ilgi alanına dayalı) reklam gösterilmez.</li>
-    <li>Uygulama Android reklam kimliğine (Advertising ID) erişim izni istemez.</li>
-    <li>Google, reklamı göstermek, sayım yapmak ve dolandırıcılığı önlemek için IP adresi, cihaz türü ve reklam etkileşimleri gibi bazı teknik bilgileri işleyebilir. Ayrıntılar için: <a href="https://policies.google.com/technologies/partner-sites?hl=tr" target="_blank" rel="noopener">Google ortak siteleri politikası</a> ve <a href="https://policies.google.com/privacy?hl=tr" target="_blank" rel="noopener">Google Gizlilik Politikası</a>.</li>
+    <li>Uygulama 9–12 ve 13–15 yaş gruplarındaki öğrencilere yöneliktir.</li>
+    <li>Öğrenciden gerçek ad, e-posta, telefon, konum, fotoğraf veya T.C. kimlik numarası istenmez. Öğrenci hesabı anonimdir.</li>
+    <li>Sınıf modunda öğretmen, sınıf numarası ile takma adı birlikte görerek öğrenciyi sınıf listesinden tanıyabilir. Bu nedenle öğretmenin gördüğü etkinlik verisi, o öğretmen açısından tanımlanabilir hâle gelebilir. Bunu gizlemiyoruz; bu yüzden katılım isteğe bağlıdır ve katılma ekranında öğrenci bilgilendirilir.</li>
+    <li>Öğrenciler sınıfa, öğretmenlerinin verdiği kodla ve gerçek ad vermeden katılır. Veliler, uygulama içindeki veli bilgi metniyle ve öğretmen aracılığıyla bilgilendirilir. Veli dilediği zaman çocuğunun sınıf verisinin silinmesini ya da bilgi verilmesini bu politikadaki iletişim adresinden isteyebilir.</li>
+    <li>Reklamlar yalnızca çocuklara uygun, kişiselleştirilmemiş ve G seviyesindedir (bölüm 7).</li>
   </ul>
 </section>
 
 <section>
-  <h2>6. Hizmet sağlayıcılar ve verinin saklandığı yer</h2>
+  <h2>6. İşleme amaçları ve hukuki sebep</h2>
   <ul>
-    <li><b>Google Firebase</b> (Authentication, Cloud Firestore, Realtime Database): sunucular Avrupa'dadır (Belçika / AB bölgesi).</li>
+    <li><b>Amaçlar:</b> oyunun çalışması (sıralamalar, online maçlar, arkadaşlar); sınıf özelliği (öğretmenin sınıfını yönetmesi ve öğrencinin ilerlemesini görmesi); öğretmen hesabının yönetimi; kötüye kullanımın ve hilenin önlenmesi; güvenlik.</li>
+    <li><b>Hukuki sebep ve veli bilgilendirmesi:</b> Veriler, yukarıdaki amaçlarla oyunun ve sınıf özelliğinin sunulabilmesi için işlenir. Öğrenci sınıfa isteğe bağlı olarak, öğretmeninin verdiği kodla ve gerçek ad vermeden katılır; ayrılmak istediğinde sınıftan ayrılabilir. Veliler uygulama içi veli bilgi metniyle ve öğretmen aracılığıyla bilgilendirilir ve dilediklerinde silme isteyebilir (bölüm 10).</li>
+    <li><b>Toplama yöntemi:</b> uygulama üzerinden, otomatik ve elektronik yolla.</li>
+    <li>Firebase'de tutulan oyun ve sınıf verileri satılmaz; reklam, profilleme ya da pazarlama için kullanılmaz. AdMob'un işlediği bilgiler için bölüm 7'ye bakınız.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Reklamlar (Google AdMob)</h2>
+  <ul>
+    <li>Uygulamada maç sonlarında, en az 3 dakika arayla tam ekran reklam gösterilebilir.</li>
+    <li>Tüm reklam istekleri <b>“çocuklara yönelik”</b> ve <b>“reşit olmayan kullanıcı”</b> olarak işaretlenir (TFCD/TFUA). Reklam içeriği <b>G (genel izleyici)</b> seviyesiyle sınırlıdır. Kişiselleştirilmiş (ilgi alanına dayalı) reklam gösterilmez.</li>
+    <li>Uygulama Android reklam kimliğine (Advertising ID) erişim izni istemez. Reklam kimliği toplanmaz; Google, app set ID gibi uygulamaya özgü tanımlayıcıları, IP adresini (yaklaşık konum), etkileşim ve teşhis bilgilerini işleyebilir.</li>
+    <li>Bu bilgiler reklamı göstermek, sayım yapmak ve dolandırıcılığı önlemek için kullanılır. Ayrıntılar için: <a href="https://policies.google.com/technologies/partner-sites?hl=tr" target="_blank" rel="noopener">Google ortak siteleri politikası</a> ve <a href="https://policies.google.com/privacy?hl=tr" target="_blank" rel="noopener">Google Gizlilik Politikası</a>.</li>
+    <li>Öğretmen ekranlarında reklam gösterilmez.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
+  <ul>
+    <li><b>Google Firebase</b> (Authentication, Cloud Firestore, Realtime Database): verileriniz Google'ın (Firebase) Avrupa Birliği ve Amerika Birleşik Devletleri'ndeki sunucularında saklanır ve işlenir; Realtime Database Belçika'dadır. Yurt dışına aktarım bu hizmetlerin kullanımı nedeniyle gerçekleşir. Kaynak: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>.</li>
     <li><b>Google AdMob</b>: reklam gösterimi.</li>
+    <li>Bilgiler bu hizmet sağlayıcılar dışında kimseyle paylaşılmaz. Sınıf verisi, bölüm 4.3'teki tabloya göre yalnızca ilgili sınıfın öğretmenine ve sınıf arkadaşlarına görünür. Veriler cihaz ile sunucu arasında şifreli bağlantıyla (HTTPS) iletilir.</li>
   </ul>
-  <p>Bilgiler satılmaz ve bu hizmet sağlayıcılar dışında kimseyle paylaşılmaz. Veriler cihaz ile sunucu arasında şifreli bağlantıyla (HTTPS) iletilir.</p>
 </section>
 
 <section>
-  <h2>7. Saklama süreleri</h2>
+  <h2>9. Saklama süreleri ve silme</h2>
   <ul>
     <li>Çevrim içi durumu: en fazla birkaç dakika. Maç odaları: maç bitince ya da terk edilince silinir. Maç davetleri: 2 dakika.</li>
-    <li>Sıralama listeleri, oyun özeti ve arkadaş kodu: oyuncu silinmesini isteyene kadar.</li>
+    <li>Sıralama listeleri (İlk 50, haftalık lig), oyun özeti ve arkadaş kodu: oyuncu silinmesini isteyene kadar.</li>
+    <li><b>Sınıf verisi:</b> öğretmen sınıfı silene kadar. Öğrenci sınıftan ayrılınca ya da çıkarılınca öğrencinin sınıf satırları silinir.</li>
+    <li><b>Öğretmen hesabı:</b> öğretmen, uygulama içinden “Hesabımı sil” ile hesabını silebilir. <b>Silinenler:</b> sınıflar (öğrenci satırları dahil), okul bilgisi ve barkod özeti, öğretmen hesabının herkese açık oyun özeti (pstats) ve giriş hesabı (e-posta dahil). Barkod özeti silinince aynı barkodla yeniden kayıt olunabilir.</li>
+    <li><b>Hesap silmeyle kalanlar (açık söylüyoruz):</b> İlk 50 skorları, arkadaş kodu (takma ad ve avatar) ve arkadaşlık istek/davet kayıtları kalır. Bunlar sınıf verisi değildir; hesap silinse de takma ad ve skor listede kalabilir. Kalmaları istenmiyorsa <a href="https://freacher.github.io/veri-silme.html">veri-silme sayfasındaki</a> e-posta yoluyla silinmesini isteyebilirsiniz.</li>
+    <!-- NOT: Bu üç kalan veri (İlk 50 skorları, arkadaş kodu, freq/finv kayıtları) kodda hesap silmede henüz silinmiyor. Kod düzeltilirse bu madde ve bölüm 4.4 / veri-silme.html daraltılmalı. -->
+    <li><b>Uygunsuz ad bildirimleri</b> en fazla 90 gün saklanır.</li>
     <li>Telefondaki veriler uygulama silinince ya da uygulama verileri temizlenince silinir.</li>
+    <li>Öğretmenin cihazındaki yerel notlar sunucuya gönderilmez; öğretmen tarafından silinir.</li>
+  </ul>
+  <p><b>Veri silme sayfası:</b> <a href="https://freacher.github.io/veri-silme.html">https://freacher.github.io/veri-silme.html</a></p>
+</section>
+
+<section>
+  <h2>10. KVKK kapsamındaki haklarınız ve başvuru yolu</h2>
+  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi uyarınca; verinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlış işlenmişse düzeltilmesini isteme, silinmesini ya da yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+  <ul>
+    <li><b>Başvuru yolu:</b> <a href="mailto:asimarslan0664@gmail.com">asimarslan0664@gmail.com</a> adresine yazın; çocuğun velisi ya da yasal temsilcisi de başvurabilir. Talepte, öğrencinin <b>takma adını</b> ve mümkünse <b>sınıf numarasını</b>, <b>arkadaş kodunu</b> ya da öğretmen hesabı için hesap e-postasını belirtmeniz kaydı bulmamızı kolaylaştırır.</li>
+    <li>Başvurular en geç 30 gün içinde yanıtlanır.</li>
+    <li>Ayrıca Kişisel Verileri Koruma Kurumu'na şikâyet hakkınız saklıdır.</li>
   </ul>
 </section>
 
 <section>
-  <h2>8. Çocukların gizliliği ve haklarınız</h2>
-  <p>Uygulama 10–14 yaş aralığındaki öğrenciler için tasarlanmıştır ve çocuklardan kişisel bilgi istemez. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarınızı kullanmak, örneğin bilgilere erişmek, düzeltmek ya da silinmesini istemek için veli olarak ya da oyuncu olarak yukarıdaki e-posta adresine yazabilirsiniz. Talebinizde oyuncunun <b>takma adını</b> ve mümkünse <b>arkadaş kodunu</b> belirtmeniz kaydı bulmamızı kolaylaştırır.</p>
+  <h2>11. Güvenlik</h2>
+  <p>Veriler cihaz ile sunucu arasında HTTPS ile iletilir. Sınıf ayrıntıları yalnızca ilgili sınıfın öğretmeni tarafından okunabilir; bu, sunucu erişim kurallarıyla sınırlanmıştır. Öğretmen şifreleri Firebase Authentication tarafından saklanır. Hiçbir sistem tamamen risksiz değildir; bir ihlal fark edilirse yasal yükümlülükler çerçevesinde gerekli bildirimler yapılır.</p>
 </section>
 
 <section>
-  <h2>9. Değişiklikler</h2>
-  <p>Bu politika güncellenirse yeni hâli bu sayfada yayımlanır ve sayfanın başındaki tarih değiştirilir.</p>
+  <h2>12. Değişiklikler</h2>
+  <p>Bu politika güncellenirse yeni hâli bu sayfada yayımlanır ve sayfanın başındaki tarih değiştirilir. Önemli değişiklikler bu sayfada ve uygulamanın mağaza sürüm notunda belirtilir.</p>
 </section>
 </main>
 </body>
