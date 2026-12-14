@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gizlilik Politikası · İngiLig - Ortaokul</title>
 <!--
-Sürüm 1.0.4, 6 Aralık 2026.
+Sürüm 1.0.5, 14 Aralık 2026.
 Kaynaklar (geliştirici notu, sayfada görünmez):
 - Play User Data politikası: https://support.google.com/googleplay/android-developer/answer/10144311?hl=en
 - Play hesap silme politikası: https://support.google.com/googleplay/android-developer/answer/13327111?hl=en
@@ -43,7 +43,7 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
   <img src="logo.png" alt="İngiLig logosu">
   <div>
     <h1>İngiLig - Ortaokul<br>Gizlilik Politikası</h1>
-    <div class="meta">Yürürlük ve son güncelleme tarihi: 6 Aralık 2026 (sürüm 1.0.4)</div>
+    <div class="meta">Yürürlük ve son güncelleme tarihi: 14 Aralık 2026 (sürüm 1.0.5)</div>
   </div>
 </header>
 
@@ -51,10 +51,11 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
   <h2>1. Kısaca</h2>
   <ul>
     <li>İngiLig - Ortaokul (eski adıyla Kelime Ligi - Ortaokul), 5–8. sınıf öğrencileri için hazırlanmış bir İngilizce kelime oyunudur. Hedef yaş grupları 9–12 ve 13–15'tir.</li>
-    <li><b>Öğrenciden ad, soyad, e-posta, telefon numarası, fotoğraf, konum veya rehber bilgisi istenmez.</b> Öğrenciler yalnızca bir <b>takma ad</b> seçer; sınıfa katılırken ayrıca bir <b>sınıf numarası</b> (1–99) girer.</li>
+    <li><b>Öğrenciden ad, soyad, e-posta, telefon numarası, fotoğraf, konum veya rehber bilgisi istenmez.</b> Öğrenciler yalnızca bir <b>takma ad</b> seçer; sınıfa katılırken ayrıca bir <b>Okul No</b> (1–9999) girer.</li>
     <li>Oyuncular arasında yazılı mesajlaşma yoktur. Maç sonunda yalnızca hazır emojiler gönderilebilir.</li>
-    <li><b>Yeni (1.0.4): Öğretmen modu.</b> İsteğe bağlıdır. Öğretmenler e-posta ve şifreyle hesap açar, sınıf kurar. Öğrenci sınıfa katılırsa öğretmen öğrencinin takma adını, sınıf numarasını, puanlarını ve oyun etkinliğini görür (ayrıntı: bölüm 4).</li>
+    <li><b>Yeni (1.0.4): Öğretmen modu.</b> İsteğe bağlıdır. Öğretmenler e-posta ve şifreyle hesap açar, sınıf kurar. Öğrenci sınıfa katılırsa öğretmen öğrencinin takma adını, Okul No'sunu, puanlarını ve oyun etkinliğini görür (ayrıntı: bölüm 4).</li>
     <li>Reklamlar çocuklara uygun ayarlarla gösterilir. Kişiselleştirilmiş reklam yoktur. Reklam kimliği toplanmaz; Google, app set ID gibi uygulamaya özgü tanımlayıcıları, IP adresini (yaklaşık konum), etkileşim ve teşhis bilgilerini işleyebilir (bölüm 7). Uygulamada Google Analytics yoktur.</li>
+    <li><b>Yeni (1.0.5):</b> Genel turnuva (bölüm 3.1) ve uygulama içi geri bildirim formu eklendi. Sınıfa katılırken girilen numara artık <b>Okul No</b>'dur (1–9999) ve sınıf içinde tekildir.</li>
     <li>T.C. kimlik numarası hiçbir yerde alınmaz.</li>
   </ul>
 </section>
@@ -78,10 +79,18 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
     <tr><td>Çevrim içi durumu (menüde / maçta, seçili sınıf-ünite, zaman)</td><td>Sunucu (kısa süreli)</td><td>Kaç kişinin çevrim içi olduğunu göstermek ve eşleştirme için</td></tr>
     <tr><td>Maç odası verileri: takma ad, avatar, seviye, anlık puan, gönderilen hazır emoji</td><td>Sunucu (kısa süreli)</td><td>İki oyuncunun aynı anda oynayabilmesi için</td></tr>
     <tr><td>Arkadaş kodu, arkadaşlık istekleri ve maç davetleri</td><td>Sunucu</td><td>Arkadaş ekleme ve arkadaşı maça davet etme için</td></tr>
-    <tr><td>Uygunsuz takma ad bildirimleri</td><td>Sunucu (yalnızca geliştirici görür; en fazla 90 gün)</td><td>Uygunsuz adları kaldırmak için</td></tr>
+    <tr><td>Uygunsuz takma ad bildirimleri: takma ad, bildirilen oyuncunun anonim kimliği, bildirim yapılan liste ve zaman</td><td>Sunucu (yalnızca geliştirici görür; en geç 90 gün içinde geliştirici tarafından silinir)</td><td>Uygunsuz adları kaldırmak için</td></tr>
+    <tr><td>Yasaklı ad kaydı: ad uygunsuz bulunan oyuncunun anonim kimliği ve o takma ad</td><td>Sunucu (yalnızca geliştirici görür)</td><td>Oyuncunun adını değiştirmesini sağlamak; oyuncu yeni ad seçtikten sonra bu kayıt işlevini yitirir</td></tr>
+    <tr><td>Geri bildirim: yazdığınız metin, kategori (Hata/Öneri/Diğer), uygulama sürümü, varsa sınıf düzeyi (5–8), gönderim zamanı ve anonim kullanıcı kimliği</td><td>Sunucu (yalnızca geliştirici görür; en geç 90 gün içinde geliştirici tarafından silinir)</td><td>Hata ve önerileri değerlendirmek için</td></tr>
+    <tr><td>Genel turnuva: takma ad, anonim kimlik, kayıt zamanı; maç sonuçları (puan, yanlış sayısı, zaman); turnuva rozeti/unvanı (oyun özetinde)</td><td>Sunucu (bölüm 3.1)</td><td>Turnuvayı yürütmek, eşleşme ve sonuçları hesaplamak</td></tr>
     <tr><td>İlerleme, rozetler, görevler, yanlış yapılan kelimeler, arkadaş listesi, ayarlar</td><td>Yalnızca telefonda (sınıfa katıldıysanız, bölüm 4'teki özet bilgiler hariç)</td><td>Oyunun kaldığı yerden devam etmesi için</td></tr>
   </table></div>
+  <p><b>Geri bildirim.</b> Uygulamadaki “Geri bildirim” formunu kullanırsanız yazdığınız metin, seçtiğiniz kategori, uygulama sürümü, varsa sınıf düzeyiniz (5–8) ve gönderim zamanı, anonim kullanıcı kimliğinizle birlikte sunucuda saklanır. Metne ad, okul ya da kişisel bilgi yazmayın. Geri bildirimler yalnızca uygulamanın geliştiricisi tarafından okunur, hata ve önerileri değerlendirmek için kullanılır, üçüncü kişilerle paylaşılmaz ve <b>en geç 90 gün içinde geliştirici tarafından silinir</b>. Günde en fazla bir geri bildirim gönderilebilir.</p>
+  <p><b>Uygunsuz ad bildirimleri.</b> Başka bir oyuncunun takma adını uygunsuz bulursanız bildirebilirsiniz. Bildirim; takma ad, bildirilen oyuncunun anonim kimliği, bildirim yapılan liste ve zaman bilgisini içerir ve en geç 90 gün içinde geliştirici tarafından silinir. Geliştirici bildirimi inceler. Ad uygunsuz bulunursa ilgili oyuncunun anonim kimliği ve o takma ad, oyuncunun adını değiştirmesi için sunucuda (“yasaklı ad” kaydı) saklanır; oyuncu yeni ad seçtikten sonra bu kayıt işlevini yitirir.</p>
   <p class="note">Mikrofon, kamera, konum, rehber veya dosya erişimi istenmez. Kelimelerin sesli okunması telefonun kendi metin okuma (TTS) özelliğiyle cihaz üzerinde yapılır.</p>
+
+  <h3>3.1 Genel turnuva (1.0.5)</h3>
+  <p>Online bölümünde zaman zaman geliştirici tarafından düzenlenen, isteğe bağlı bir genel turnuva bulunur. Katılırsanız sunucuda şunlar saklanır: <b>kayıt</b> (takma adınız, anonim kimliğiniz ve kayıt zamanı; sınıf düzeyine göre ayrı grup) ve <b>maç sonuçları</b> (puan, yanlış sayısı ve oynama zamanı). Kazandığınız <b>rozet ya da unvan</b> oyun özetinizde görünür. Turnuva puanları İlk 50 listesine eklenmez. Gerçek ad ya da başka kişisel bilgi alınmaz; kayıt ve sonuçları uygulamayı kullanan girişli oyuncular görebilir, rakibin puanı ise arayüzde tur bitene kadar gizlenir. Bu kayıtlar ve sonuçlar turnuva sona erince kendiliğinden silinmez. Turnuva arşivden kaldırıldığında oyuncu listesinden ve duyurudan çıkar; kayıt ve sonuçların silinmesini bölüm 9'daki yolla isteyebilirsiniz.</p>
 </section>
 
 <section>
@@ -104,12 +113,12 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
   </ul>
 
   <h3>4.2 Öğrencinin sınıfa katılması</h3>
-  <p>Öğrenci öğretmenin verdiği 6 haneli kodla katılır. Katılırken <b>sınıf numarasını (1–99)</b> ve bir <b>takma ad</b> yazar. Gerçek ad istenmez ve yazılmaması gerektiği uygulamada hatırlatılır. Öğrenci aynı anda yalnızca bir sınıfa üye olabilir. Katılma ekranında, öğretmenin neleri göreceği öğrenciye kısaca gösterilir; veliler öğretmenin paylaştığı veli bilgi metniyle bilgilendirilir. <!-- Katılma ekranı metni (INFO_TXT) Uygulama_Metinleri.md ile aynı olmalı. --></p>
+  <p>Öğrenci öğretmenin verdiği 6 haneli kodla katılır. Katılırken <b>Okul No'sunu (1–9999)</b> ve bir <b>takma ad</b> yazar. Okul No sınıf içinde tekildir; bunu sağlamak için sunucuda sınıfın altında numara başına küçük bir kayıt (numara, anonim kimlik, oluşturma zamanı) tutulur; ek kişisel veri alınmaz. Öğrenci numarasını en fazla 2 kez değiştirebilir. Öğrenci sınıftan ayrılınca, öğretmen çıkarınca ya da sınıf silinince bu kayıt da silinir. Eski sürümlerin 1–99 numaraları geçerli kalır. Gerçek ad istenmez ve yazılmaması gerektiği uygulamada hatırlatılır. Öğrenci aynı anda yalnızca bir sınıfa üye olabilir. Katılma ekranında, öğretmenin neleri göreceği öğrenciye kısaca gösterilir; veliler öğretmenin paylaştığı veli bilgi metniyle bilgilendirilir. <!-- Katılma ekranı metni (INFO_TXT) Uygulama_Metinleri.md ile aynı olmalı. --></p>
 
   <h3>4.3 Kim neyi görür?</h3>
   <div class="tw"><table>
     <tr><th>Veri</th><th>Öğretmen</th><th>Sınıf arkadaşları</th></tr>
-    <tr><td>Takma ad ve sınıf numarası</td><td>Görür</td><td>Görür</td></tr>
+    <tr><td>Takma ad ve Okul No</td><td>Görür</td><td>Görür</td></tr>
     <tr><td>Puanlar: bu ay toplanan puan, ünite bazında en iyi skor</td><td>Görür</td><td>Görür</td></tr>
     <tr><td>Toplam oyun sayısı ve toplam oyun süresi, haftalık oyun sayısı ve süresi, son oynama zamanı</td><td>Görür</td><td>Görmez</td></tr>
     <tr><td>Ünite bazında doğru ve yanlış cevap sayıları</td><td>Görür</td><td>Görmez</td></tr>
@@ -136,7 +145,7 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
   <ul>
     <li>Uygulama 9–12 ve 13–15 yaş gruplarındaki öğrencilere yöneliktir.</li>
     <li>Öğrenciden gerçek ad, e-posta, telefon, konum, fotoğraf veya T.C. kimlik numarası istenmez. Öğrenci hesabı anonimdir.</li>
-    <li>Sınıf modunda öğretmen, sınıf numarası ile takma adı birlikte görerek öğrenciyi sınıf listesinden tanıyabilir. Bu nedenle öğretmenin gördüğü etkinlik verisi, o öğretmen açısından tanımlanabilir hâle gelebilir. Bunu gizlemiyoruz; bu yüzden katılım isteğe bağlıdır ve katılma ekranında öğrenci bilgilendirilir.</li>
+    <li>Sınıf modunda öğretmen, Okul No ile takma adı birlikte görerek öğrenciyi sınıf listesinden tanıyabilir. Bu nedenle öğretmenin gördüğü etkinlik verisi, o öğretmen açısından tanımlanabilir hâle gelebilir. Bunu gizlemiyoruz; bu yüzden katılım isteğe bağlıdır ve katılma ekranında öğrenci bilgilendirilir.</li>
     <li>Öğrenciler sınıfa, öğretmenlerinin verdiği kodla ve gerçek ad vermeden katılır. Veliler, uygulama içindeki veli bilgi metniyle ve öğretmen aracılığıyla bilgilendirilir. Veli dilediği zaman çocuğunun sınıf verisinin silinmesini ya da bilgi verilmesini bu politikadaki iletişim adresinden isteyebilir.</li>
     <li>Reklamlar yalnızca çocuklara uygun, kişiselleştirilmemiş ve G seviyesindedir (bölüm 7).</li>
   </ul>
@@ -178,10 +187,12 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
     <li>Çevrim içi durumu: en fazla birkaç dakika. Maç odaları: maç bitince ya da terk edilince silinir. Maç davetleri: 2 dakika.</li>
     <li>Sıralama listeleri (İlk 50, haftalık lig), oyun özeti ve arkadaş kodu: oyuncu silinmesini isteyene kadar.</li>
     <li><b>Sınıf verisi:</b> öğretmen sınıfı silene kadar. Öğrenci sınıftan ayrılınca ya da çıkarılınca öğrencinin sınıf satırları silinir.</li>
-    <li><b>Öğretmen hesabı:</b> öğretmen, uygulama içinden “Hesabımı sil” ile hesabını silebilir. <b>Silinenler:</b> sınıflar (öğrenci satırları dahil), okul bilgisi ve barkod özeti, öğretmen hesabının herkese açık oyun özeti (pstats) ve giriş hesabı (e-posta dahil). Barkod özeti silinince aynı barkodla yeniden kayıt olunabilir.</li>
+    <li><b>Öğretmen hesabı:</b> öğretmen, uygulama içinden “Hesabımı sil” ile hesabını silebilir. <b>Silinenler:</b> sınıflar (öğrenci satırları dahil), okul bilgisi ve barkod özeti, öğretmen hesabının herkese açık oyun özeti ve giriş hesabı (e-posta dahil). Barkod özeti silinince aynı barkodla yeniden kayıt olunabilir.</li>
     <li><b>Hesap silmeyle kalanlar (açık söylüyoruz):</b> İlk 50 skorları, arkadaş kodu (takma ad ve avatar) ve arkadaşlık istek/davet kayıtları kalır. Bunlar sınıf verisi değildir; hesap silinse de takma ad ve skor listede kalabilir. Kalmaları istenmiyorsa <a href="https://freacher.github.io/veri-silme.html">veri-silme sayfasındaki</a> e-posta yoluyla silinmesini isteyebilirsiniz.</li>
     <!-- NOT: Bu üç kalan veri (İlk 50 skorları, arkadaş kodu, freq/finv kayıtları) kodda hesap silmede henüz silinmiyor. Kod düzeltilirse bu madde ve bölüm 4.4 / veri-silme.html daraltılmalı. -->
-    <li><b>Uygunsuz ad bildirimleri</b> en fazla 90 gün saklanır.</li>
+    <li><b>Uygunsuz ad bildirimleri</b> en geç 90 gün içinde geliştirici tarafından silinir. <b>Geri bildirimler</b> en geç 90 gün içinde geliştirici tarafından silinir. <b>Yasaklı ad kaydı</b>, oyuncu adını değiştirdikten sonra işlevini yitirir; silinmesini isteyebilirsiniz.</li>
+    <li><b>Okul No kaydı (nos):</b> öğrenci sınıftan ayrılınca, öğretmen çıkarınca ya da sınıf/hesap silinince silinir.</li>
+    <li><b>Turnuva kayıtları ve sonuçları:</b> turnuva arşivden kaldırıldığında oyuncu listesinden çıkar; belgeler kendiliğinden silinmez, talep üzerine silinir. Rozet/unvan, oyun özeti silinince kalkar.</li>
     <li>Telefondaki veriler uygulama silinince ya da uygulama verileri temizlenince silinir.</li>
     <li>Öğretmenin cihazındaki yerel notlar sunucuya gönderilmez; öğretmen tarafından silinir.</li>
   </ul>
@@ -192,7 +203,7 @@ Kaynaklar (geliştirici notu, sayfada görünmez):
   <h2>10. KVKK kapsamındaki haklarınız ve başvuru yolu</h2>
   <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi uyarınca; verinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlış işlenmişse düzeltilmesini isteme, silinmesini ya da yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
   <ul>
-    <li><b>Başvuru yolu:</b> <a href="mailto:asimarslan0664@gmail.com">asimarslan0664@gmail.com</a> adresine yazın; çocuğun velisi ya da yasal temsilcisi de başvurabilir. Talepte, öğrencinin <b>takma adını</b> ve mümkünse <b>sınıf numarasını</b>, <b>arkadaş kodunu</b> ya da öğretmen hesabı için hesap e-postasını belirtmeniz kaydı bulmamızı kolaylaştırır.</li>
+    <li><b>Başvuru yolu:</b> <a href="mailto:asimarslan0664@gmail.com">asimarslan0664@gmail.com</a> adresine yazın; çocuğun velisi ya da yasal temsilcisi de başvurabilir. Talepte, öğrencinin <b>takma adını</b> ve mümkünse <b>Okul No'sunu</b>, <b>arkadaş kodunu</b> ya da öğretmen hesabı için hesap e-postasını belirtmeniz kaydı bulmamızı kolaylaştırır.</li>
     <li>Başvurular en geç 30 gün içinde yanıtlanır.</li>
     <li>Ayrıca Kişisel Verileri Koruma Kurumu'na şikâyet hakkınız saklıdır.</li>
   </ul>
