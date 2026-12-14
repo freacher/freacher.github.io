@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; style-src 'unsafe-inline'; script-src 'sha256-vU3aj8psiAUFgq/lbf+rLiTCYBovK8f/MWutRzllX0o='; base-uri 'none'; form-action 'none'">
+<title>İngiLig · Yönetim</title>
+<!--
+  İngiLig yönetim sayfası (1.0.5). Uygulamaya GÖMÜLMEZ. Yerel dosya olarak (telefon/PC) ya da sitedeki gizli adreste açılır (bağlantı verilmez). Şifre ve oturum hiçbir yerde saklanmaz (sayfa kapanınca oturum biter).
+  Kurulum: belgeler/yonetim/YONETIM_KURULUM.md
+-->
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1530;color:#e8ecff;overflow-wrap:anywhere}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:#171f45;border-bottom:1px solid #2a3470}
+header h1{margin:0;font-size:1.1rem}
+header>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
+.card{background:#171f45;border:1px solid #2a3470;border-radius:12px;padding:14px;margin-bottom:14px}
+input{font:inherit;font-size:16px;min-height:46px;padding:9px 12px;border-radius:8px;border:1px solid #3b4690;background:#0c1130;color:#fff;width:100%}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:.9rem}
+button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;color:#fff;background:#3b4690;touch-action:manipulation}
+button.bad{background:#c0344f}button.good{background:#1b9e6b}button.warn{background:#c77b1a}
+button:disabled{opacity:.5;cursor:default}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.tabs button{background:#222c63;padding:8px 6px;line-height:1.2}
+.tabs button.on{background:#5b6bff}
+.row{display:flex;flex-direction:column;gap:10px;padding:12px;margin-bottom:10px;border:1px solid #2a3470;border-radius:10px;background:#1b2452}
+.row:last-child{margin-bottom:0}
+.row .main{min-width:0}
+.row .btns{display:flex;flex-wrap:wrap;gap:8px}.row .btns button{flex:1 1 120px}
+.nick{font-weight:800;font-size:1.05rem;color:#ffe29f;overflow-wrap:anywhere}
+.meta{color:#9fa9e0;font-size:.85rem;overflow-wrap:anywhere}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.badge{display:inline-block;padding:1px 9px;border-radius:10px;background:#2a3470;font-size:.8rem;font-weight:700;margin-right:6px}
+.badge.hata{background:#7a2438}.badge.oneri{background:#1e5d7a}.badge.diger{background:#4b3d86}
+#msg{min-height:1.4em;margin:6px 0;font-weight:700}#msg.err{color:#ff9aa8}#msg.ok{color:#7ff0b5}
+.empty{color:#9fa9e0;padding:10px 0}
+.hidden{display:none!important}
+#login{max-width:420px}
+#purge{width:100%}
+.tabs .wide{grid-column:1/-1}
+.lab{display:block;margin:12px 0 5px;font-weight:600;font-size:.9rem}.lab small,.hint{color:#9fa9e0;font-weight:500;font-size:.8rem}.hint{margin-top:4px;line-height:1.35}
+.seg{display:flex;gap:6px}.seg button{flex:1 1 0;min-width:0;background:#222c63;border:1px solid #2a3470;padding:8px 2px;font-size:.95rem}
+.seg button.on{background:#5b6bff;border-color:#8f9bff}.seg button small{display:block;font-size:.68rem;font-weight:600;opacity:.85;line-height:1.1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.two>div{min-width:0}.two label{margin-top:10px}.two input,#tn-t1{font-size:14px;padding:8px;min-width:0}@media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.units{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.units button{background:#222c63;border:1px solid #2a3470;padding:4px;font-size:.9rem;min-height:38px}.units button.on{background:#5b6bff;border-color:#8f9bff}
+.sum{margin-top:14px;padding:10px 12px;border-radius:10px;background:#12321f;border:1px solid #1b9e6b;font-size:.88rem;line-height:1.45}.sum b{color:#7ff0b5}
+.big{width:100%;margin-top:12px;min-height:50px;font-size:1.05rem}
+textarea{font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid #3b4690;background:#0c1130;color:#fff;width:100%;min-height:66px;resize:vertical}
+.b-kayit{background:#1b6e4f}.b-devam{background:#8a5a12}.b-bitti{background:#3a4170}.b-iptal{background:#7a2438}
+.tab-box{margin-top:8px;padding:8px 10px;border-radius:8px;background:#0c1130;border:1px solid #2a3470;font-size:.85rem;overflow-x:auto}
+.tab-box table{border-collapse:collapse;width:100%}.tab-box td,.tab-box th{padding:3px 6px;border-bottom:1px solid #222c63;text-align:left;white-space:nowrap}
+
+@media (min-width:700px){
+  header{padding:12px 20px}main{padding:18px 20px 60px}.card{padding:16px}
+  .tabs{display:flex;flex-wrap:wrap}.tabs button{padding:8px 16px}
+  .row{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:14px}
+  .row .btns{flex-shrink:0;flex-wrap:nowrap}.row .btns button{flex:none}
+  #purge{width:auto}
+}
+</style>
+</head>
+<body>
+<header><h1>İngiLig · Yönetim</h1><div><span id="who" class="meta"></span> <button id="out" class="hidden" type="button">Çıkış</button></div></header>
+<main>
+  <div id="msg"></div>
+  <section id="login" class="card">
+    <b>Yönetici girişi</b>
+    <label for="em">E-posta</label><input id="em" type="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <label for="pw">Şifre</label><input id="pw" type="password" autocomplete="current-password">
+    <p style="margin:14px 0 0"><button id="go" class="good" type="button">Giriş yap</button></p>
+  </section>
+  <section id="app" class="hidden">
+    <div class="tabs">
+      <button type="button" data-t="rep" class="on">Bildirimler <span id="c-rep" class="badge"></span></button>
+      <button type="button" data-t="fb">Geri bildirimler <span id="c-fb" class="badge"></span></button>
+      <button type="button" data-t="ban">Yasaklı adlar <span id="c-ban" class="badge"></span></button>
+      <button type="button" data-t="clean">Temizlik</button>
+      <button type="button" data-t="tur" class="wide">🏆 Turnuvalar <span id="c-tur" class="badge"></span></button>
+    </div>
+    <div id="p-rep" class="card"></div>
+    <div id="p-fb" class="card hidden"></div>
+    <div id="p-ban" class="card hidden"></div>
+    <div id="p-tur" class="card hidden">
+      <b>Yeni genel turnuva</b>
+      <div class="hint">Oyuncular yalnızca kayıt olur ve oynar. Her sınıf seviyesi ayrı tablodur; sorular o sınıfın kendi kitabının seçilen ünitelerinden gelir. Saatler Türkiye saatidir.</div>
+      <label for="tn-name">Turnuva adı</label><input id="tn-name" maxlength="30" placeholder="Kış Kupası">
+      <span class="lab">Sınıf seviyesi <small>(birden çok seçilebilir)</small></span>
+      <div class="seg" id="tn-gs"><button type="button" data-v="5" class="on">5</button><button type="button" data-v="6" class="on">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button><button type="button" data-v="all">Hepsi</button></div>
+      <span class="lab">Sorular</span>
+      <div class="seg" id="tn-um"><button type="button" data-v="one">Tek ünite</button><button type="button" data-v="mix" class="on">Karışık</button><button type="button" data-v="all">Genel<small>tüm yıl</small></button></div>
+      <div class="units" id="tn-us"></div>
+      <div class="hint" id="tn-uh"></div>
+      <span class="lab">Maç süresi</span>
+      <div class="seg" id="tn-ms"><button type="button" data-v="30">30 sn</button><button type="button" data-v="60" class="on">60 sn<small>varsayılan</small></button><button type="button" data-v="90">90 sn</button></div>
+      <div class="two"><div><label for="tn-ra">Kayıt başlangıcı</label><input id="tn-ra" type="datetime-local"></div><div><label for="tn-rb">Kayıt bitişi</label><input id="tn-rb" type="datetime-local"></div></div>
+      <label for="tn-t1">1. tur başlangıcı</label><input id="tn-t1" type="datetime-local">
+      <div class="hint">Kayıt kapanınca eşleşme kendiliğinden yapılır (herkeste aynı); tablo 2'nin kuvvetine tamamlanır, eksik yerler "bay" geçer. İki oyuncu da oynamazsa ikisi de elenir.</div>
+      <span class="lab">Tur süresi</span>
+      <div class="seg" id="tn-rd"><button type="button" data-v="12">12 sa</button><button type="button" data-v="24" class="on">24 sa</button><button type="button" data-v="48">48 sa</button></div>
+      <span class="lab">En fazla katılımcı <small>(her tablo için)</small></span>
+      <div class="seg" id="tn-cap"><button type="button" data-v="16">16</button><button type="button" data-v="32">32</button><button type="button" data-v="64" class="on">64</button><button type="button" data-v="128">128</button></div>
+      <label for="tn-prize">Ödül metni <small class="hint">(şampiyon ekranında görünür)</small></label><textarea id="tn-prize" maxlength="80" placeholder="Şampiyona altın rozet"></textarea>
+      <div class="sum" id="tn-sum"></div>
+      <button id="tn-go" class="good big" type="button">Oluştur</button>
+      <hr style="border:0;border-top:1px solid #2a3470;margin:18px 0 12px">
+      <b>Turnuvalar</b>
+      <div id="tn-list"></div>
+    </div>
+    <div id="p-clean" class="card hidden">
+      <b>90 günden eski kayıtları sil</b>
+      <p class="meta">Gizlilik politikasında bildirimler ve geri bildirimler için 90 gün saklama taahhüdü var. Bu düğme 90 günü geçen tüm bildirimleri ve geri bildirimleri siler.</p>
+      <p><button id="purge" class="warn" type="button">90 günden eski bildirim ve geri bildirimleri sil</button></p>
+      <p id="purge-r" class="meta"></p>
+    </div>
+  </section>
+</main>
+<script>
+'use strict';
+const FB = { apiKey: 'AIzaSyDl0cy3udpoMYKmB8HSIDuU_Pej5pLTwJs', projectId: 'kelime-ligi-e9874' };   // web anahtarı: uygulamada zaten açık, gizli değil
+const DOCS = 'projects/' + FB.projectId + '/databases/(default)/documents';
+const API = 'https://firestore.googleapis.com/v1/' + DOCS;
+const BOARD_RE = /^(ort-g[5-8]-(u[0-9]{1,2}|mix|all)-s60|ort-g[5-8]-all-w20[0-9]{4}|(kl|db|on)-g[5-8]-(u[0-9]{1,2}|mix|all)-[a-z0-9]{2,12})$/;
+function isoWeekTR() {   // 'YYYYWW' (pazartesi başlar, Türkiye saati)
+    const t = new Date(Date.now() + 3 * 3600e3); const d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())); const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+    const y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1)), w = Math.ceil(((d - y0) / 86400000 + 1) / 7); return d.getUTCFullYear() + String(w).padStart(2, '0');
+}
+// Oyuncunun satırı olabilecek TÜM ortak listeler: 4 sınıf x (u1-u20, mix, all) s60 + güncel haftalık all = 92 liste (doğrudan belge yoluyla silinir)
+function allBoards() {
+    const o = [], wk = isoWeekTR();
+    for (let g = 5; g <= 8; g++) { for (let u = 1; u <= 20; u++) o.push('ort-g' + g + '-u' + u + '-s60'); o.push('ort-g' + g + '-mix-s60', 'ort-g' + g + '-all-s60', 'ort-g' + g + '-all-w' + wk); }
+    return o;
+}
+const CATS = { hata: 'Hata', oneri: 'Öneri', diger: 'Diğer' };
+const $ = id => document.getElementById(id);
+let S = null;                    // oturum: yalnızca bellekte {idToken, refreshToken, exp, uid}
+let REP = [], FBK = [], BAN = [], TOURS = [];
+
+function say(t, kind) { const m = $('msg'); m.textContent = t || ''; m.className = kind || ''; }
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function fmt(ms) { return ms ? new Date(ms + 3 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') : '?'; }   // Türkiye saati
+
+// ---------- kimlik ----------
+async function login() {
+    const em = $('em').value.trim(), pw = $('pw').value;
+    if (!em || !pw) return say('E-posta ve şifreyi yaz.', 'err');
+    say('Giriş yapılıyor…');
+    try {
+        const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + FB.apiKey, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, password: pw, returnSecureToken: true }) });
+        const j = await r.json();
+        if (!r.ok) return say('Giriş olmadı (' + ((j.error && j.error.message) || r.status) + ').', 'err');
+        S = { idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000, uid: j.localId };
+        $('pw').value = '';
+        $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('out').classList.remove('hidden'); $('who').textContent = em;
+        say('');
+        await reload();
+    } catch (e) { say('Bağlantı kurulamadı.', 'err'); }
+}
+async function tok() {
+    if (!S) throw new Error('oturum yok');
+    if (S.exp > Date.now() + 60000) return S.idToken;
+    const r = await fetch('https://securetoken.googleapis.com/v1/token?key=' + FB.apiKey, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(S.refreshToken) });
+    if (!r.ok) { S = null; throw new Error('oturum süresi doldu, yeniden giriş yap'); }
+    const j = await r.json(); S.idToken = j.id_token; S.refreshToken = j.refresh_token; S.exp = Date.now() + (+j.expires_in) * 1000; return S.idToken;
+}
+function logout() { S = null; REP = FBK = BAN = TOURS = []; $('app').classList.add('hidden'); $('out').classList.add('hidden'); $('login').classList.remove('hidden'); $('who').textContent = ''; say('Çıkış yapıldı.'); }
+
+// ---------- Firestore (REST) ----------
+function val(f) { if (!f) return null; if ('stringValue' in f) return f.stringValue; if ('integerValue' in f) return +f.integerValue; if ('timestampValue' in f) return Date.parse(f.timestampValue); if ('booleanValue' in f) return f.booleanValue; if ('mapValue' in f) { const o = {}, m = f.mapValue.fields || {}; Object.keys(m).forEach(k => { o[k] = val(m[k]); }); return o; } return null; }
+async function listAll(coll) {
+    const out = []; let pt = '';
+    for (let i = 0; i < 40; i++) {
+        const r = await fetch(API + '/' + coll + '?pageSize=300' + (pt ? '&pageToken=' + encodeURIComponent(pt) : ''), { headers: { Authorization: 'Bearer ' + await tok() } });
+        if (r.status === 403) throw new Error('İzin yok (403). Bu hesap yönetici değil ya da kurallardaki ADMIN_UID doldurulmadı.');
+        if (!r.ok) throw new Error('Okunamadı (' + r.status + ')');
+        const j = await r.json();
+        (j.documents || []).forEach(d => { const o = { id: d.name.split('/').pop() }; Object.keys(d.fields || {}).forEach(k => { o[k] = val(d.fields[k]); }); out.push(o); });
+        pt = j.nextPageToken || ''; if (!pt) break;
+    }
+    return out;
+}
+async function commit(writes) {   // en çok 500 yazma/istek
+    for (let i = 0; i < writes.length; i += 400) {
+        const r = await fetch(API + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await tok() }, body: JSON.stringify({ writes: writes.slice(i, i + 400) }) });
+        if (!r.ok) { let m = r.status; try { const j = await r.json(); m = (j.error && j.error.message) || m; } catch (e) {} throw new Error('Yazılamadı (' + m + ')'); }
+    }
+}
+const del = path => ({ delete: DOCS + '/' + path });
+
+async function reload() {
+    say('Yükleniyor…');
+    try {
+        [REP, FBK, BAN, TOURS] = await Promise.all([listAll('reports'), listAll('feedback'), listAll('nickban'), listAll('tours')]);
+        say(''); render();
+    } catch (e) { say(e.message, 'err'); }
+}
+
+// ---------- görünüm ----------
+function groups() {   // bildirimler hedef (oyuncu) bazında gruplanır
+    const m = {};
+    REP.forEach(r => {
+        const g = m[r.target] = m[r.target] || { target: r.target, ids: [], by: {}, wheres: {}, nicks: {}, last: 0 };
+        g.ids.push(r.id); g.by[r.by] = 1; if (r.where) g.wheres[r.where] = 1;
+        g.nicks[r.nick] = (g.nicks[r.nick] || 0) + 1; g.last = Math.max(g.last, r.ts || 0);
+    });
+    return Object.keys(m).map(k => m[k]).sort((a, b) => Object.keys(b.by).length - Object.keys(a.by).length || b.last - a.last);
+}
+function topNick(g) { return Object.keys(g.nicks).sort((a, b) => g.nicks[b] - g.nicks[a])[0] || ''; }
+function empty(box, t) { box.appendChild(el('div', 'empty', t)); }
+function render() {
+    const gs = groups();
+    $('c-tur').textContent = TOURS.filter(t => t.st === 'on' && !t.arch).length; renderTours();
+    $('c-rep').textContent = gs.length; $('c-fb').textContent = FBK.length; $('c-ban').textContent = BAN.length;
+    const pr = $('p-rep'); pr.textContent = '';
+    if (!gs.length) empty(pr, 'Bekleyen bildirim yok.');
+    gs.forEach(g => {
+        const row = el('div', 'row'), mn = el('div', 'main'), nick = topNick(g), n = Object.keys(g.by).length;
+        mn.appendChild(el('div', 'nick', nick));
+        mn.appendChild(el('div', 'meta', n + ' kişi bildirdi · son: ' + fmt(g.last) + ' · liste: ' + (Object.keys(g.wheres).join(', ') || '—')));
+        mn.appendChild(el('div', 'meta', 'oyuncu: ' + g.target));
+        const bt = el('div', 'btns');
+        const bad = el('button', 'bad', 'Uygunsuz'); bad.type = 'button'; bad.onclick = () => markBad(g);
+        const ok = el('button', 'good', 'Uygun'); ok.type = 'button'; ok.onclick = () => markOk(g);
+        bt.appendChild(bad); bt.appendChild(ok); row.appendChild(mn); row.appendChild(bt); pr.appendChild(row);
+    });
+    const pf = $('p-fb'); pf.textContent = '';
+    if (!FBK.length) empty(pf, 'Geri bildirim yok.');
+    FBK.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).forEach(f => {
+        const row = el('div', 'row'), mn = el('div', 'main');
+        const h = el('div'); h.appendChild(el('span', 'badge ' + (CATS[f.cat] ? f.cat : 'diger'), CATS[f.cat] || String(f.cat)));
+        h.appendChild(el('span', 'meta', 'sürüm ' + (f.ver || '?') + (f.grade ? ' · ' + f.grade + '. sınıf' : '') + ' · ' + fmt(f.ts))); mn.appendChild(h);
+        mn.appendChild(el('div', 'txt', f.text || ''));
+        const bt = el('div', 'btns'), d = el('button', 'bad', 'Sil'); d.type = 'button'; d.onclick = () => delFb(f); bt.appendChild(d);
+        row.appendChild(mn); row.appendChild(bt); pf.appendChild(row);
+    });
+    const pb = $('p-ban'); pb.textContent = '';
+    if (!BAN.length) empty(pb, 'Yasaklı ad yok.');
+    BAN.forEach(b => {
+        const row = el('div', 'row'), mn = el('div', 'main');
+        mn.appendChild(el('div', 'nick', b.nick)); mn.appendChild(el('div', 'meta', 'oyuncu: ' + b.id + ' · ' + fmt(b.ts)));
+        const bt = el('div', 'btns'), d = el('button', 'warn', 'Yasağı kaldır'); d.type = 'button'; d.onclick = () => unban(b); bt.appendChild(d);
+        row.appendChild(mn); row.appendChild(bt); pb.appendChild(row);
+    });
+}
+async function run(fn, okMsg) { try { say('İşleniyor…'); await fn(); say(okMsg, 'ok'); await reload(); say(okMsg, 'ok'); } catch (e) { say(e.message, 'err'); } }
+
+// "Uygunsuz": nickban yazılır, o oyuncunun bildirimleri silinir, bildirilen listelerdeki satırı kaldırılır
+function markBad(g) {
+    const nick = topNick(g);
+    if (!confirm('"' + nick + '" adı uygunsuz mu?\nOyuncu adını değiştirmeden uygulamayı kullanamayacak; tüm ortak listelerdeki (İlk 50 / haftalık) satırları da silinir (~96 silme yazması).')) return;
+    run(async () => {
+        const w = [{ update: { name: DOCS + '/nickban/' + g.target, fields: { nick: { stringValue: nick.slice(0, 15) } } }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] }];
+        const bs = {}; allBoards().forEach(b => { bs[b] = 1; }); Object.keys(g.wheres).filter(x => BOARD_RE.test(x)).forEach(b => { bs[b] = 1; });
+        Object.keys(bs).forEach(b => w.push(del('boards/' + b + '/scores/' + g.target)));
+        g.ids.forEach(id => w.push(del('reports/' + id)));
+        await commit(w);
+    }, '"' + nick + '" yasaklandı, bildirimler silindi.');
+}
+function markOk(g) {
+    const nick = topNick(g);
+    if (!confirm('"' + nick + '" adı uygun. Bildirimler silinsin mi?')) return;
+    run(() => commit(g.ids.map(id => del('reports/' + id))), 'Bildirimler silindi (ad uygun bulundu).');
+}
+function delFb(f) { if (!confirm('Bu geri bildirim silinsin mi?')) return; run(() => commit([del('feedback/' + f.id)]), 'Geri bildirim silindi.'); }
+function unban(b) { if (!confirm('"' + b.nick + '" yasağı kaldırılsın mı?')) return; run(() => commit([del('nickban/' + b.id)]), 'Yasak kaldırıldı.'); }
+function purge() {
+    const cut = Date.now() - 90 * 864e5;
+    const oldR = REP.filter(r => r.ts && r.ts < cut), oldF = FBK.filter(f => f.ts && f.ts < cut);
+    if (!oldR.length && !oldF.length) { $('purge-r').textContent = '90 günden eski kayıt yok.'; return; }
+    if (!confirm(oldR.length + ' bildirim ve ' + oldF.length + ' geri bildirim (90 günden eski) silinecek. Emin misin?')) return;
+    run(() => commit(oldR.map(r => del('reports/' + r.id)).concat(oldF.map(f => del('feedback/' + f.id)))), oldR.length + ' bildirim, ' + oldF.length + ' geri bildirim silindi.');
+}
+
+
+// ===================== GENEL TURNUVA (1.0.5) =====================
+// Veri modeli ve kurallar: belgeler/Turnuva_Tasarim.md · eşleşme çekirdeği (KLTN) uygulamadakiyle AYNI metindir.
+/*KLTN-BEGIN (genel turnuva çekirdeği: yalnız saf hesap; online.html ve yönetim sayfasında AYNI metin. Chrome 79 uyumlu)*/
+var KLTN = (function () {
+    'use strict';
+    var K = {};
+    // FNV-1a 32 bit: tohum ve sıralama için (her istemcide aynı sonuç)
+    K.h32 = function (s) { s = String(s); var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+    // Kayıtlıların tablodaki sırası: h32(tid|sınıf|uid) küçükten büyüğe (eşitlikte uid). Kayıt zamanından bağımsız, herkeste aynı.
+    K.order = function (tid, g, uids) {
+        var a = uids.map(function (u) { return { u: u, k: K.h32(tid + '|' + g + '|' + u) }; });
+        a.sort(function (x, y) { return x.k - y.k || (x.u < y.u ? -1 : x.u > y.u ? 1 : 0); });
+        return a.map(function (x) { return x.u; });
+    };
+    // 1. tur eşleşmesi: tablo 2'nin kuvvetine (S) tamamlanır; eksikler BAY (null). Bay-bay eşleşmesi olmaz.
+    K.layout = function (tid, g, uids) {
+        var n = uids.length;
+        if (n < 2) return { n: n, S: 0, rounds: 0, slots: [] };
+        var S = 2; while (S < n) S *= 2;
+        var P = K.order(tid, g, uids), byes = S - n, slots = [], m;
+        for (m = 0; m < S / 2; m++) {
+            if (m < byes) slots.push([P[m], null]);
+            else { var i = byes + 2 * (m - byes); slots.push([P[i], P[i + 1]]); }
+        }
+        var rounds = 0, x = S; while (x > 1) { x /= 2; rounds++; }
+        return { n: n, S: S, rounds: rounds, slots: slots };
+    };
+    K.roundA = function (T, r) { return T.t1 + (r - 1) * T.rd; };
+    K.roundE = function (T, r) { return T.t1 + r * T.rd; };
+    K.label = function (r, rounds) {
+        if (r > rounds) return 'Şampiyon';
+        var left = rounds - r;
+        if (left === 0) return 'Final';
+        if (left === 1) return 'Yarı final';
+        if (left === 2) return 'Çeyrek final';
+        return 'Son ' + Math.pow(2, left + 1);
+    };
+    // Maç tohumu: turnuva + sınıf + tur + maç (iki oyuncuda aynı soru seti)
+    K.seed = function (tid, g, r, m) { return (K.h32(tid + '|' + g + '|' + r + '|' + m) % 2147483646) + 1; };
+    // x, y: {s,w,t0}. true = x üstün. Yüksek puan; eşitlikte az yanlış; o da eşitse ilk başlayan (t0); en sonda uid.
+    K.better = function (x, y, ux, uy) {
+        if (!!x.q !== !!y.q) return !x.q;   // spam diskalifiyesi: kayıp
+        if (x.s !== y.s) return x.s > y.s;
+        if (x.w !== y.w) return x.w < y.w;
+        if ((x.t0 || 0) !== (y.t0 || 0)) return (x.t0 || 0) < (y.t0 || 0);
+        return ux < uy;
+    };
+    // res: { tur: {uid: {s,w,t0,ts,st}} } (yalnız tur belgelerindeki satırlar). nowMs: sunucu saatine yakın şimdiki an.
+    // Dönüş: {n,S,rounds,cur,over,rs:[{r,a,e,ended,ms:[{m,a,b,ra,rb,w,l,bye,dec}]}],champ,third,runner,elim,lay}
+    K.compute = function (tid, g, uids, res, T, nowMs) {
+        var lay = K.layout(tid, g, uids), out = { n: lay.n, S: lay.S, rounds: lay.rounds, lay: lay, cur: 0, over: false, rs: [], champ: undefined, third: undefined, runner: undefined, elim: {} };
+        if (!lay.S) { out.over = true; out.champ = null; return out; }
+        var rounds = lay.rounds, r, i, m, prev = null;
+        var cur = 0; for (r = 1; r <= rounds; r++) if (nowMs >= K.roundA(T, r)) cur = r;
+        if (nowMs >= K.roundE(T, rounds)) cur = rounds + 1;
+        out.cur = cur;
+        for (r = 1; r <= Math.min(cur, rounds); r++) {
+            var ended = nowMs >= K.roundE(T, r), rows = (res && res[r]) || {}, ms = [], cnt = lay.S / Math.pow(2, r);
+            for (m = 0; m < cnt; m++) {
+                var a, b;
+                if (r === 1) { a = lay.slots[m][0]; b = lay.slots[m][1]; }
+                else { a = prev[2 * m].w; b = prev[2 * m + 1].w; }
+                var ra = a ? rows[a] || null : null, rb = b ? rows[b] || null : null;
+                var mt = { m: m + 1, a: a, b: b, ra: ra, rb: rb, w: null, l: null, bye: false, dec: false };
+                if (!a && !b) { mt.dec = true; }
+                else if (!a || !b) { mt.dec = true; mt.bye = true; mt.w = a || b; }
+                else if (ended) {
+                    mt.dec = true;
+                    if (!ra && !rb) mt.w = null;
+                    else if (ra && !rb) { mt.w = a; mt.l = b; }
+                    else if (!ra && rb) { mt.w = b; mt.l = a; }
+                    else if (K.better(ra, rb, a, b)) { mt.w = a; mt.l = b; } else { mt.w = b; mt.l = a; }
+                }
+                ms.push(mt);
+            }
+            out.rs.push({ r: r, a: K.roundA(T, r), e: K.roundE(T, r), ended: ended, ms: ms });
+            ms.forEach(function (x) { if (!x.dec) return; [x.a, x.b].forEach(function (p) { if (p && p !== x.w) out.elim[p] = r; }); });
+            prev = ms;
+        }
+        var last = out.rs[out.rs.length - 1];
+        if (last && last.r === rounds && last.ms[0].dec) {
+            out.over = true; var f = last.ms[0];
+            out.champ = f.w; out.runner = f.l;
+            if (f.w) out.elim[f.w] = rounds + 1;
+            if (rounds >= 2) {   // 3.lük: yarı finalde kaybeden (oynamış) iki kişiden yarı final puanı yüksek olan
+                var semi = out.rs[rounds - 2], cand = [];
+                semi.ms.forEach(function (x) { if (x.l && x.ra && x.rb) cand.push({ u: x.l, row: x.l === x.a ? x.ra : x.rb }); else if (x.l && (x.ra || x.rb)) cand.push({ u: x.l, row: x.l === x.a ? x.ra : x.rb }); });
+                cand = cand.filter(function (c) { return !!c.row; });
+                cand.sort(function (p, q) { return K.better(p.row, q.row, p.u, q.u) ? -1 : 1; });
+                out.third = cand.length ? cand[0].u : null;
+            } else out.third = null;
+        }
+        return out;
+    };
+    // Bir oyuncunun durumu: reached = ulaştığı en yüksek tur, elim = elendiği tur (0 = hâlâ yarışıyor)
+    K.of = function (c, uid) {
+        var o = { in: false, reached: 0, out: false, match: null, round: 0 };
+        c.rs.forEach(function (R) { R.ms.forEach(function (x) { if (x.a === uid || x.b === uid) { o.in = true; o.reached = R.r; o.round = R.r; o.match = x; o.mr = R; } }); });
+        if (c.elim[uid]) o.out = c.elim[uid] <= c.rounds;
+        if (c.champ === uid) { o.champ = true; o.reached = c.rounds + 1; }
+        return o;
+    };
+    return K;
+})();
+/*KLTN-END*/
+
+const TF = { gs: '56', um: 'mix', us: [1, 2, 3], ms: 60, rd: 24, cap: 64 };
+const TMON = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], HR = 3600e3;
+function tfmt(ms) { const d = new Date(ms + 3 * HR); return d.getUTCDate() + ' ' + TMON[d.getUTCMonth()] + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); }
+function dtVal(ms) { return new Date(ms + 3 * HR).toISOString().slice(0, 16); }       // datetime-local değeri (Türkiye saati)
+function dtMs(v) { const t = Date.parse(v + ':00+03:00'); return isNaN(t) ? 0 : t; }
+function tsv(ms) { return { timestampValue: new Date(ms).toISOString() }; }
+function tinitForm() {
+    const n = Date.now(), r = Math.floor(n / 36e5) * 36e5;
+    $('tn-ra').value = dtVal(r); $('tn-rb').value = dtVal(r + 3 * 864e5); $('tn-t1').value = dtVal(r + 3 * 864e5 + 13 * HR);
+    const u = $('tn-us'); u.textContent = '';
+    for (let i = 1; i <= 10; i++) { const b = el('button', '', String(i)); b.type = 'button'; b.dataset.u = i; b.onclick = () => { unitClick(i); }; u.appendChild(b); }
+    tsync();
+}
+function unitClick(i) {
+    if (TF.um === 'all') return;
+    if (TF.um === 'one') TF.us = [i]; else { const k = TF.us.indexOf(i); if (k >= 0) TF.us.splice(k, 1); else TF.us.push(i); TF.us.sort((a, b) => a - b); }
+    tsync();
+}
+function tsync() {
+    ['gs', 'um', 'ms', 'rd', 'cap'].forEach(k => document.querySelectorAll('#tn-' + k + ' button').forEach(b => {
+        const v = b.dataset.v;
+        b.classList.toggle('on', k === 'gs' ? (v === 'all' ? TF.gs === '5678' : TF.gs.indexOf(v) >= 0) : String(TF[k]) === v);
+    }));
+    if (TF.um === 'one' && TF.us.length > 1) TF.us = [TF.us[0]]; if (TF.um === 'mix' && TF.us.length < 2) TF.us = TF.us.length ? TF.us.concat([TF.us[0] === 1 ? 2 : 1]).sort((a, b) => a - b) : [1, 2, 3];
+    document.querySelectorAll('#tn-us button').forEach(b => { b.classList.toggle('on', TF.um !== 'all' && TF.us.indexOf(+b.dataset.u) >= 0); b.disabled = TF.um === 'all'; });
+    $('tn-uh').textContent = TF.um === 'all' ? 'Her sınıf kendi kitabının TÜM ünitelerinden soru alır.' : 'Her sınıf kendi kitabının Ünite ' + TF.us.join(', ') + ' kelimelerinden soru alır. Eşleşen iki oyuncuya aynı soru seti gider (ünite yoksa o sınıf için tüm yıl).';
+    const mr = Math.log2(TF.cap), t1 = dtMs($('tn-t1').value), end = t1 + mr * TF.rd * HR;
+    $('tn-sum').innerHTML = '';
+    const b = (t) => { const e = document.createElement('b'); e.textContent = t; return e; };
+    const sm = $('tn-sum'); sm.append('Özet: ', b(TF.gs.length + ' tablo'), ' · en fazla ' + TF.cap + ' kişi → ', b('en çok ' + mr + ' tur'), el('br'), t1 ? '1. tur ' + tfmt(t1) + ' · final en geç ' : '1. tur tarihini seç', t1 ? b(tfmt(end)) : '', t1 ? "'de biter" : '');
+}
+function tbind() {
+    const seg = (k, num) => document.querySelectorAll('#tn-' + k + ' button').forEach(b => b.onclick = () => {
+        const v = b.dataset.v;
+        if (k === 'gs') { if (v === 'all') TF.gs = '5678'; else { const s = new Set(TF.gs.split('')); if (s.has(v)) s.delete(v); else s.add(v); TF.gs = ['5', '6', '7', '8'].filter(x => s.has(x)).join(''); } }
+        else TF[k] = num ? +v : v;
+        tsync();
+    });
+    seg('gs'); seg('um'); seg('ms', 1); seg('rd', 1); seg('cap', 1);
+    ['tn-ra', 'tn-rb', 'tn-t1'].forEach(i => { $(i).onchange = tsync; });
+    $('tn-go').onclick = createTour;
+}
+function maxScore(ms) { return ms * 30; }
+async function createTour() {
+    const name = $('tn-name').value.trim(), ra = dtMs($('tn-ra').value), rb = dtMs($('tn-rb').value), t1 = dtMs($('tn-t1').value), prize = $('tn-prize').value.trim();
+    if (name.length < 2) return say('Turnuva adını yaz (en az 2 harf).', 'err');
+    if (!TF.gs) return say('En az bir sınıf seviyesi seç.', 'err');
+    if (TF.um === 'one' && TF.us.length !== 1) return say('Tek ünite için bir ünite seç.', 'err');
+    if (TF.um === 'mix' && TF.us.length < 2) return say('Karışık için en az iki ünite seç.', 'err');
+    if (!ra || !rb || !t1 || !(ra < rb && rb <= t1)) return say('Tarihler: kayıt başlangıcı < kayıt bitişi ≤ 1. tur başlangıcı olmalı.', 'err');
+    if (rb <= Date.now()) return say('Kayıt bitişi geçmişte.', 'err');
+    const mr = Math.log2(TF.cap), tid = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), until = t1 + mr * TF.rd * HR + 7 * 864e5;
+    const base = DOCS + '/tours/' + tid, w = [];
+    const fields = { name: { stringValue: name }, gs: { stringValue: TF.gs }, um: { stringValue: TF.um }, us: { stringValue: TF.um === 'all' ? '' : TF.us.join(',') }, ms: { integerValue: String(TF.ms) }, ra: tsv(ra), rb: tsv(rb), t1: tsv(t1), rd: { integerValue: String(TF.rd) }, cap: { integerValue: String(TF.cap) }, st: { stringValue: 'on' }, until: tsv(until), mr: { integerValue: String(mr) } };
+    if (prize) fields.prize = { stringValue: prize.slice(0, 80) };
+    w.push({ update: { name: base, fields }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } });
+    TF.gs.split('').forEach(g => {
+        w.push({ update: { name: base + '/reg/' + g, fields: { g: { integerValue: g }, a: tsv(ra), b: tsv(rb), cap: { integerValue: String(TF.cap) }, rows: { mapValue: { fields: {} } } } }, currentDocument: { exists: false } });
+        for (let r = 1; r <= mr; r++) {
+            const a = t1 + (r - 1) * TF.rd * HR, e = t1 + r * TF.rd * HR;
+            w.push({ update: { name: base + '/res/' + g + '_' + r, fields: { g: { integerValue: g }, r: { integerValue: String(r) }, a: tsv(a), c: tsv(e - (TF.ms + 15) * 1000), b: tsv(e), ms: { integerValue: String(TF.ms) }, mx: { integerValue: String(maxScore(TF.ms)) }, rows: { mapValue: { fields: {} } } } }, currentDocument: { exists: false } });
+        }
+    });
+    if (!confirm('"' + name + '" oluşturulsun mu?\n' + TF.gs.length + ' tablo · ' + TF.cap + ' kişi · ' + TF.ms + ' sn · tur ' + TF.rd + ' sa\nKayıt: ' + tfmt(ra) + ' – ' + tfmt(rb) + '\n1. tur: ' + tfmt(t1))) return;
+    run(() => commit(w), '"' + name + '" oluşturuldu. Kayıt başlangıcında oyuncular görür.');
+}
+function tstate(t) {
+    const n = Date.now();
+    if (t.arch) return ['b-bitti', 'Arşiv']; if (t.st === 'cancel') return ['b-iptal', 'İptal'];
+    if (n < t.ra) return ['b-kayit', 'Yakında']; if (n < t.rb) return ['b-kayit', 'Kayıt açık']; if (n < t.t1) return ['b-devam', 'Eşleşme bekliyor'];
+    if (n < t.t1 + t.mr * t.rd * HR) return ['b-devam', 'Devam']; return ['b-bitti', 'Bitti'];
+}
+function renderTours() {
+    const box = $('tn-list'); if (!box) return; box.textContent = '';
+    const L = TOURS.slice().sort((a, b) => (b.t1 || 0) - (a.t1 || 0));
+    if (!L.length) { box.appendChild(el('div', 'empty', 'Henüz turnuva yok.')); return; }
+    L.forEach(t => {
+        const row = el('div', 'row'), mn = el('div', 'main'), [cl, tx] = tstate(t), head = el('div');
+        head.appendChild(el('span', 'badge ' + cl, tx)); head.appendChild(el('span', 'nick', t.name)); mn.appendChild(head);
+        mn.appendChild(el('div', 'meta', (t.gs || '').split('').join(', ') + '. sınıf · ' + t.ms + ' sn · tur ' + t.rd + ' sa · en fazla ' + t.cap + ' · kayıt ' + tfmt(t.ra) + ' – ' + tfmt(t.rb) + ' · 1. tur ' + tfmt(t.t1)));
+        mn.appendChild(el('div', 'meta', 'kimlik: ' + t.id));
+        const bx = el('div', 'tab-box hidden'); bx.id = 'tb-' + t.id; mn.appendChild(bx);
+        const bt = el('div', 'btns');
+        const v = el('button', '', 'Tabloyu gör'); v.type = 'button'; v.onclick = () => showTable(t); bt.appendChild(v);
+        if (t.st === 'on' && !t.arch && Date.now() < t.t1 + t.mr * t.rd * HR) { const c = el('button', 'bad', 'İptal et'); c.type = 'button'; c.onclick = () => cancelTour(t); bt.appendChild(c); }
+        else if (!t.arch) { const a = el('button', 'warn', 'Arşivden kaldır'); a.type = 'button'; a.onclick = () => archTour(t); bt.appendChild(a); }
+        row.appendChild(mn); row.appendChild(bt); box.appendChild(row);
+    });
+}
+function cancelTour(t) {
+    if (!confirm('"' + t.name + '" İPTAL edilsin mi? Oyuncular turnuvayı göremez; geri alınamaz.')) return;
+    const w = [{ update: { name: DOCS + '/tours/' + t.id, fields: { st: { stringValue: 'cancel' }, until: tsv(Date.now()) } }, updateMask: { fieldPaths: ['st', 'until'] }, currentDocument: { exists: true } }];
+    // x:true bayrağı: kayıt ve sonuç belgelerinde oyuncu yazmasını kuralla kapatır (ek okuma gerektirmez)
+    String(t.gs).split('').forEach(g => {
+        w.push({ update: { name: DOCS + '/tours/' + t.id + '/reg/' + g, fields: { x: { booleanValue: true } } }, updateMask: { fieldPaths: ['x'] }, currentDocument: { exists: true } });
+        for (let r = 1; r <= t.mr; r++) w.push({ update: { name: DOCS + '/tours/' + t.id + '/res/' + g + '_' + r, fields: { x: { booleanValue: true } } }, updateMask: { fieldPaths: ['x'] }, currentDocument: { exists: true } });
+    });
+    run(() => commit(w), '"' + t.name + '" iptal edildi.');
+}
+function archTour(t) {
+    if (!confirm('"' + t.name + '" arşive kaldırılsın mı? Oyuncuların listesinden ve ana ekran duyurusundan çıkar (veriler silinmez).')) return;
+    run(() => commit([{ update: { name: DOCS + '/tours/' + t.id, fields: { arch: { booleanValue: true }, until: tsv(Date.now()) } }, updateMask: { fieldPaths: ['arch', 'until'] }, currentDocument: { exists: true } }]), '"' + t.name + '" arşive kaldırıldı.');
+}
+async function getDocJ(path) {
+    const r = await fetch(API + '/' + path, { headers: { Authorization: 'Bearer ' + await tok() } });
+    if (r.status === 404) return null; if (!r.ok) throw new Error('Okunamadı (' + r.status + ')');
+    const j = await r.json(), o = { id: j.name.split('/').pop() }; Object.keys(j.fields || {}).forEach(k => { o[k] = val(j.fields[k]); }); return o;
+}
+async function showTable(t) {
+    const box = $('tb-' + t.id); if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden'); box.textContent = 'Yükleniyor…';
+    try {
+        const out = document.createDocumentFragment(), n = Date.now();
+        for (const g of (t.gs || '').split('')) {
+            const reg = await getDocJ('tours/' + t.id + '/reg/' + g), rows = (reg && reg.rows) || {}, uids = Object.keys(rows), lay = KLTN.layout(t.id, +g, uids);
+            const res = {}; let cur = 0; for (let r = 1; r <= lay.rounds; r++) if (n >= KLTN.roundA({ t1: t.t1, rd: t.rd * HR }, r)) cur = r;
+            for (let r = 1; r <= Math.min(cur, lay.rounds); r++) { const d = await getDocJ('tours/' + t.id + '/res/' + g + '_' + r); res[r] = (d && d.rows) || {}; }
+            const c = KLTN.compute(t.id, +g, uids, res, { t1: t.t1, rd: t.rd * HR }, n);
+            const nm = u => u ? ((rows[u] && rows[u].nick) || u) : 'BAY';
+            out.appendChild(el('div', 'meta', g + '. sınıf: ' + uids.length + ' kayıtlı' + (lay.S ? ' · tablo ' + lay.S + ' · ' + lay.rounds + ' tur' : ' · tablo yok (en az 2 kişi gerek)') + (c.over && c.S ? ' · ŞAMPİYON: ' + (c.champ ? nm(c.champ) : 'yok') + (c.runner ? ' · finalist: ' + nm(c.runner) : '') + (c.third ? ' · 3.: ' + nm(c.third) : '') : '')));
+            const tb = document.createElement('table');
+            c.rs.forEach(R => R.ms.forEach(m => {
+                const tr = document.createElement('tr'), sc = (row) => row ? row.s + (row.w != null ? '/' + row.w + 'y' : '') : '–';
+                [KLTN.label(R.r, c.rounds), 'M' + m.m, nm(m.a) + ' ' + sc(m.ra), nm(m.b) + ' ' + sc(m.rb), m.dec ? '→ ' + (m.w ? nm(m.w) : 'ikisi de elendi') : 'sürüyor'].forEach(x => { const td = document.createElement('td'); td.textContent = x; tr.appendChild(td); });
+                tb.appendChild(tr);
+            }));
+            out.appendChild(tb);
+        }
+        box.textContent = ''; box.appendChild(out);
+    } catch (e) { box.textContent = e.message; }
+}
+tbind(); tinitForm();
+
+$('go').onclick = login;
+$('pw').onkeydown = $('em').onkeydown = e => { if (e.key === 'Enter') login(); };
+$('out').onclick = logout;
+$('purge').onclick = purge;
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    ['rep', 'fb', 'ban', 'clean', 'tur'].forEach(t => $('p-' + t).classList.toggle('hidden', t !== b.dataset.t));
+});
+</script>
+</body>
+</html>
